@@ -28,16 +28,16 @@ const ItemList = ({ items }) => {
                     </div>
                     <div className="w-3/12 p-4">
                         <div className="absolute">
-                            <button className="p-2 mx-16 rounded-lg bg-black shadow-lg"
+                            <button className="absolute left-1/2 -translate-x-1/2 bottom-2 px-4 py-1 rounded-lg bg-black text-white shadow-lg hover:bg-gray-800"
                             onClick = { ()=>handleAddItem(item) }>
                                 Add+
                             </button>
                         </div>
-                        <img src={CDN_LINK + item.card.info.imageId} className="w-full"/>
+                        <img src={item.card.info.imageId} alt={item.card.info.name} className="w-full h-24 object-cover rounded-lg" />
                     </div>
                 </div>
 
-            ))};
+            ))}
         </div>
     );
 };
