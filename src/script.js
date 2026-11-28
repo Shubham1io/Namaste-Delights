@@ -80,9 +80,9 @@ const appRouter = createBrowserRouter([
     },
 
 ],
-    {
-        basename: "/Namaste-Delights", // 👈 important for GitHub Pages
-    }
+    // {
+    //     basename: "/Namaste-Delights", // 👈 important for GitHub Pages
+    // }
 );
 
 

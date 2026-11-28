@@ -1,5 +1,3 @@
-import { CDN_LINK } from "../utils/constants";
-
 const Restaurantcard = (props) => {
     const { resData } = props;
     const { cloudinaryImageId, name, cuisines, avgRating, costForTwo } = resData?.info;
@@ -8,9 +6,7 @@ const Restaurantcard = (props) => {
         <div 
         data-testid="rescard"  
         className="res-card m-4 p-4 w-[270px] bg-gray-300 h-[550px] hover:bg-gray-400  hover:w-[280px] rounded-xl shadow-lg">
-            <img className="rounded-xl" src={CDN_LINK +
-                cloudinaryImageId
-            } />
+            <img className="rounded-xl w-full h-48 object-cover" src={cloudinaryImageId} alt={name} />
             <h2 className="font-bold py-4 text-lg">{name}</h2>
             <h4 className="break-words">{cuisines.join(",")}</h4>
             <h4>{avgRating} stars</h4>
@@ -24,7 +20,7 @@ const Restaurantcard = (props) => {
 
 // Higher order componet
 
-export const WithPromotedLabel = (Restaurantcad) => {
+export const WithPromotedLabel = (Restaurantcard) => {
     return (props) => {
         return (
             <div>
