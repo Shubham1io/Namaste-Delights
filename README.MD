@@ -1,4 +1,4 @@
-# Hello React 🚀
+# Namaste Delight 🚀
 
 🍽️ Namaste DelightsA Modern Restaurant/Food Ordering ApplicationNamaste Delights is a dynamic single-page application (SPA) built to showcase modern web development practices. It is a simulated platform for exploring and ordering various culinary delights. The project emphasizes a component-based architecture, efficient bundling, utility-first styling, and robust testing.🚀 
 
