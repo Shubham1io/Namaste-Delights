@@ -3,7 +3,7 @@ import { useState, useEffect, useContext } from "react";
 import Shimmer from "./Shimmer";
 import useOnlineStatus from "../utils/useOnlineStatus";
 import { Link } from "react-router";
-import UserContext from "../utils/userContext";
+import UserContext from "../utils/UserContext";
 import { fetchRestaurants } from "../utils/restaurantApi";
 
 const Body = () => {

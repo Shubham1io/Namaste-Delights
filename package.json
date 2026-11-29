@@ -3,10 +3,12 @@
   "version": "1.0.0",
   "description": "This is Hello React",
   "scripts": {
-    "start": "parcel index.html",
-    "build": "parcel build index.html --dist-dir build --public-url /Namaste-Delights/",
+    "css": "tailwindcss -i ./style.css -o ./style.built.css",
+    "start": "npm run css && parcel index.html",
+    "build": "tailwindcss -i ./style.css -o ./style.built.css --minify && parcel build index.html --dist-dir dist",
+    "build:gh": "tailwindcss -i ./style.css -o ./style.built.css --minify && parcel build index.html --dist-dir build --public-url /Namaste-Delights/",
+    "predeploy": "npm run build:gh",
     "deploy": "gh-pages -d build",
-    "predeploy": "npm run build",
     "test": "jest",
     "watch-test": "jest --watch"
   },

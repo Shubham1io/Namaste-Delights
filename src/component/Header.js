@@ -2,7 +2,7 @@ import useOnlineStatus from "../utils/useOnlineStatus";
 import { useContext, useState } from "react";
 import { Link } from "react-router";
 import { LOGO_LINK } from "../utils/constants";
-import UserContext from "../utils/userContext";
+import UserContext from "../utils/UserContext";
 import { useSelector } from "react-redux";
 
 const Header = () => {
