@@ -14,6 +14,16 @@ export const fetchRestaurants = async () => {
       avgRating: r.rating,
       costForTwo: `₹${200 + r.id * 10} for two`,
       sla: { deliveryTime: r.prepTimeMinutes + r.cookTimeMinutes },
+      
+
+      // extra fields for AI search (existing components ignore them)
+      cuisine: r.cuisine,
+      mealType: r.mealType || [],
+      tags: r.tags || [],
+      difficulty: r.difficulty,
+      costNum: 200 + r.id * 10, // same number the card shows as "cost for two"
+
+      
     },
   }));
 };
