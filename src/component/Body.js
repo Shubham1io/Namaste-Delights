@@ -1,3 +1,4 @@
+
 import Restaurantcard, { WithPromotedLabel } from "./Restaurantcard";
 import { useState, useEffect, useContext } from "react";
 import Shimmer from "./Shimmer";
@@ -34,41 +35,50 @@ const Body = () => {
 
     if (onlineStatus === false)
         return (
-            <h1>
+            <h1 className="text-center text-xl font-semibold text-red-500 p-10">
                 Looks like your are offline!! please check your internet connection;
             </h1>
         );
 
-    if (error) return <h1 className="m-4 p-4 font-bold">{error}</h1>;
+    if (error) return <h1 className="m-4 p-6 font-bold text-red-500">{error}</h1>;
 
     return listOfRestaurant.length === 0 ? (
         <Shimmer />
     ) : (
-        <div className="body">
-            <div className="filter flex items-center">
-                <div className="search p-4 m-4">
-                    <input
-                        type="text"
-                        data-testid="searchInput"
-                        className="border border-solid border-black hover:shadow-lg"
-                        value={searchText}
-                        onChange={(e) => setsearchText(e.target.value)}
-                    />
+        <div className="body bg-orange-50/40 min-h-screen">
+
+            {/* Search and Filter Section */}
+            <div className="max-w-7xl mx-auto px-6 py-10">
+
+                <div className="flex flex-col md:flex-row items-center justify-between gap-5">
+
+                    {/* Search */}
+                    <div className="flex w-full md:w-auto gap-3">
+                        <input
+                            type="text"
+                            data-testid="searchInput"
+                            placeholder="Search restaurants..."
+                            className="w-full md:w-80 border border-gray-200 bg-white rounded-xl px-4 py-3 outline-none shadow-sm focus:ring-2 focus:ring-orange-400 transition"
+                            value={searchText}
+                            onChange={(e) => setsearchText(e.target.value)}
+                        />
+
+                        <button
+                            className="px-6 py-3 bg-orange-500 text-white font-semibold rounded-xl hover:bg-orange-600 shadow-sm transition duration-200"
+                            onClick={() => {
+                                const filteredItem = listOfRestaurant.filter((res) =>
+                                    res.info.name.toLowerCase().includes(searchText.toLowerCase())
+                                );
+                                setfilteredRestaurant(filteredItem);
+                            }}
+                        >
+                            Search
+                        </button>
+                    </div>
+
+                    {/* Top Rated Button */}
                     <button
-                        className="px-4 py-1 m-4 bg-gray-300 rounded-lg hover:shadow-lg"
-                        onClick={() => {
-                            const filteredItem = listOfRestaurant.filter((res) =>
-                                res.info.name.toLowerCase().includes(searchText.toLowerCase())
-                            );
-                            setfilteredRestaurant(filteredItem);
-                        }}
-                    >
-                        search
-                    </button>
-                </div>
-                <div className="p-4 m-4">
-                    <button
-                        className="px-2 py-1 bg-gray-300 rounded-lg hover:shadow-lg"
+                        className="px-5 py-3 bg-white border border-orange-300 text-orange-600 font-semibold rounded-xl hover:bg-orange-50 shadow-sm transition duration-200"
                         onClick={() => {
                             const filteredList = listOfRestaurant.filter(
                                 (res) => res.info.avgRating > 4.6
@@ -76,24 +86,33 @@ const Body = () => {
                             setfilteredRestaurant(filteredList);
                         }}
                     >
-                        Top Rated Restaurant
+                        ⭐ Top Rated Restaurant
                     </button>
-                </div>
-                <div className="p-4 m-4">
-                    <label className="px-2">User Name</label>
-                    <input
-                        className="border border-black px-2"
-                        value={loggedInUser}
-                        onChange={(e) => setUserName(e.target.value)}
-                    />
+
+                    {/* User Name */}
+                    <div className="flex items-center gap-3">
+                        <label className="font-medium text-gray-700 whitespace-nowrap">
+                            User Name
+                        </label>
+                        <input
+                            className="w-36 border border-gray-200 bg-white rounded-xl px-3 py-3 outline-none focus:ring-2 focus:ring-orange-400"
+                            placeholder="User's Name..."
+                            value={loggedInUser}
+                            onChange={(e) => setUserName(e.target.value)}
+                        />
+                    </div>
+
                 </div>
             </div>
 
-            <div className="res-container flex flex-wrap">
+            {/* Restaurant Cards */}
+            <div className="res-container max-w-7xl mx-auto px-6 pb-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+
                 {filteredRestaurant.map((restaurant) => (
                     <Link
                         key={restaurant.info.id}
                         to={"/restaurants/" + restaurant.info.id}
+                        className="block"
                     >
                         {restaurant.info.avgRating >= 4.9 ? (
                             <RestaurantcardPromoted resData={restaurant} />
@@ -102,6 +121,7 @@ const Body = () => {
                         )}
                     </Link>
                 ))}
+
             </div>
         </div>
     );
