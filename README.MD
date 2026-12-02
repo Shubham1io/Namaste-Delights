@@ -109,14 +109,6 @@ npm test
 
 The project is deployed on Vercel. Add `GEMINI_API_KEY` and `GEMINI_MODEL` under *Project Settings → Environment Variables*, then push to GitHub; Vercel rebuilds automatically. In production the page and `/api` are served from the same domain, so the dev proxy is not needed.
 
-## What I learned
-
-- **CORS:** the app originally called Swiggy's private API, which only worked with a CORS browser extension. I replaced it with a public API and wrote a small adapter function that reshapes the new data into the format my components already expected, so I did not have to rewrite them.
-- **Keeping secrets off the client:** moving the AI call into a serverless function.
-- **Never trusting model output:** validating IDs and doing arithmetic in code.
-- **Case-sensitive file names:** Windows ignores letter case in file names, Linux servers do not. This caused a failed Netlify build (`userContext` vs `UserContext`) and a 404 on the function (`Assistant.js` vs `/api/assistant`).
-- **Dev vs production:** the dev server does not run serverless functions, so I added a proxy for local development.
-
 ## Known limitations
 
 - **No rate limiting** on the AI endpoint; it only limits input size. A production version would add rate limiting.
